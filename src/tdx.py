@@ -2,16 +2,14 @@
 
 import json
 import logging
-import os
 import time
 from pathlib import Path
 
-from dotenv import load_dotenv
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-load_dotenv()
+from config import TDX_CLIENT_ID, TDX_CLIENT_SECRET
 
 AUTH_URL = "https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid-connect/token"
 TOKEN_CACHE = Path(".tdx_token.json")
@@ -56,8 +54,8 @@ def get_token(session:requests.Session) -> str:
         AUTH_URL,
         data={
             "grant_type":"client_credentials",
-            "client_id":os.environ["TDX_CLIENT_ID"],
-            "client_secret":os.environ["TDX_CLIENT_SECRET"],
+            "client_id":TDX_CLIENT_ID,
+            "client_secret":TDX_CLIENT_SECRET,
         },
         timeout = 15,
     )
